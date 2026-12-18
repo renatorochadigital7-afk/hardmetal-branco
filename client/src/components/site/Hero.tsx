@@ -1,6 +1,6 @@
 import { Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import {
   COMPANY,
   NAV_LINKS,
@@ -26,6 +26,25 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const navigateToSection = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    const target = document.getElementById(href.slice(1));
+    if (window.location.hash !== href) window.history.pushState(null, "", href);
+    setOpen(false);
+
+    window.setTimeout(
+      () => {
+        target?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        });
+      },
+      open ? 300 : 0
+    );
+  };
 
   return (
     <header
@@ -53,6 +72,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
+              onClick={(event) => navigateToSection(event, link.href)}
               className="rounded-md px-3 py-2 font-display text-base font-medium uppercase tracking-wider text-steel-200 transition-colors hover:text-lime"
             >
               {link.label}
@@ -105,7 +125,7 @@ export function Header() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => navigateToSection(event, link.href)}
                   className="border-b border-white/5 py-3 font-display text-xl font-semibold uppercase tracking-wider text-white"
                 >
                   {link.label}
