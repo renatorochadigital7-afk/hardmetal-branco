@@ -81,7 +81,7 @@ export function Header() {
 
         <button
           type="button"
-          className="rounded-md border border-white/70 bg-white/95 p-2 text-steel-950 shadow-lg shadow-black/20 transition-colors hover:bg-white lg:hidden"
+          className="rounded-md border border-lime bg-lime p-2 text-steel-950 shadow-lg shadow-black/40 transition-colors hover:border-lime-bright hover:bg-lime-bright lg:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
