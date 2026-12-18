@@ -63,7 +63,7 @@ export function Footer() {
               <a
                 href={`tel:${COMPANY.phonePrimaryE164}`}
                 onClick={() => trackPhoneCall("footer")}
-                className="hover:text-lime"
+                className="font-semibold text-[#37E078] transition-colors hover:text-[#7DF5A3]"
               >
                 WhatsApp: {COMPANY.phonePrimaryDisplay}
               </a>
@@ -122,7 +122,7 @@ export function FloatingActions() {
       </a>
 
       {/* Mobile sticky action bar; the separate pulsing button is desktop-only. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-px border-t border-white/10 bg-steel-950/95 backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-px border-t border-[#25D366]/50 bg-steel-950/95 shadow-[0_-4px_18px_rgba(37,211,102,0.16)] backdrop-blur-xl lg:hidden">
         <a
           href={`tel:${COMPANY.phonePrimaryE164}`}
           onClick={() => trackPhoneCall("barra-mobile")}
@@ -134,7 +134,7 @@ export function FloatingActions() {
         <button
           type="button"
           onClick={() => openWhatsApp(undefined, "barra-mobile")}
-          className="flex flex-col items-center gap-1 bg-[#25D366] py-2.5 font-display text-xs font-bold uppercase tracking-wider text-white"
+          className="flex flex-col items-center gap-1 bg-[#25D366] py-2.5 font-display text-xs font-bold uppercase tracking-wider text-steel-950 transition-colors hover:bg-[#37E078] active:bg-[#1FB85A]"
         >
           <WhatsAppIcon className="size-5" />
           WhatsApp

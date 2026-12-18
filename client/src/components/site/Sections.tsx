@@ -114,7 +114,7 @@ export function Services() {
             {...reveal}
             type="button"
             onClick={() => openWhatsApp(undefined, "servicos-topo")}
-            className="inline-flex shrink-0 items-center gap-3 self-start rounded-md border border-lime/50 px-6 py-3.5 font-display text-lg font-semibold uppercase tracking-wide text-lime transition-all hover:bg-lime hover:text-steel-950 lg:self-auto"
+            className="inline-flex shrink-0 items-center gap-3 self-start rounded-md bg-[#25D366] px-6 py-3.5 font-display text-lg font-bold uppercase tracking-wide text-steel-950 shadow-[0_6px_20px_rgba(37,211,102,0.28)] transition-all hover:bg-[#37E078] hover:shadow-[0_8px_26px_rgba(37,211,102,0.4)] active:scale-[0.98] lg:self-auto"
           >
             <WhatsAppIcon className="size-5" /> Falar com especialista
           </motion.button>
@@ -163,7 +163,7 @@ export function Services() {
                 <button
                   type="button"
                   onClick={() => openWhatsApp(serviceQuoteMessage(service.title), service.id)}
-                  className="mt-auto inline-flex items-center gap-2 pt-6 font-display text-lg font-semibold uppercase tracking-wide text-lime transition-all hover:gap-3"
+                  className="mt-auto inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 pt-3 font-display text-lg font-bold uppercase tracking-wide text-steel-950 shadow-[0_4px_14px_rgba(37,211,102,0.2)] transition-all hover:gap-3 hover:bg-[#37E078] hover:shadow-[0_6px_20px_rgba(37,211,102,0.35)] active:scale-[0.98]"
                 >
                   Orçar {service.title.split(" ")[0].toLowerCase()}
                   <ArrowRight className="size-5" />
@@ -355,9 +355,9 @@ export function CtaBand() {
           <button
             type="button"
             onClick={() => openWhatsApp(undefined, "faixa-cta")}
-            className="inline-flex items-center justify-center gap-3 rounded-md bg-steel-950 px-7 py-4 font-display text-xl font-bold uppercase tracking-wide text-white transition-all hover:bg-steel-800 active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-3 rounded-md bg-[#25D366] px-7 py-4 font-display text-xl font-bold uppercase tracking-wide text-steel-950 shadow-[0_6px_20px_rgba(10,12,13,0.18)] transition-all hover:bg-[#37E078] active:scale-[0.98]"
           >
-            <WhatsAppIcon className="size-6 text-lime" />
+            <WhatsAppIcon className="size-6" />
             Chamar no WhatsApp
           </button>
           <a
@@ -455,7 +455,13 @@ type InfoCardProps = {
 function InfoCard({ icon: Icon, title, lines, action, external }: InfoCardProps) {
   const content = (
     <>
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-lime/10 text-lime">
+      <span
+        className={`flex size-12 shrink-0 items-center justify-center rounded-lg ${
+          title === "WhatsApp"
+            ? "bg-[#25D366] text-steel-950 shadow-[0_4px_14px_rgba(37,211,102,0.25)]"
+            : "bg-lime/10 text-lime"
+        }`}
+      >
         <Icon className="size-6" />
       </span>
       <div className="flex-1">
@@ -467,7 +473,11 @@ function InfoCard({ icon: Icon, title, lines, action, external }: InfoCardProps)
             {l}
           </p>
         ))}
-        <span className="mt-3 inline-flex items-center gap-1.5 font-display text-base font-semibold uppercase tracking-wide text-lime">
+        <span
+          className={`mt-3 inline-flex items-center gap-1.5 font-display text-base font-bold uppercase tracking-wide ${
+            title === "WhatsApp" ? "text-[#37E078]" : "text-lime"
+          }`}
+        >
           {action.label} <ArrowRight className="size-4" />
         </span>
       </div>

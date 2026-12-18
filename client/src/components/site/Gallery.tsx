@@ -125,7 +125,7 @@ export function Gallery() {
           <button
             type="button"
             onClick={() => openWhatsApp(undefined, "galeria")}
-            className="inline-flex items-center gap-2 rounded-md bg-lime px-6 py-3 font-display text-lg font-bold uppercase tracking-wide text-steel-950 transition-all hover:bg-lime-bright"
+            className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-6 py-3 font-display text-lg font-bold uppercase tracking-wide text-steel-950 shadow-[0_6px_20px_rgba(37,211,102,0.25)] transition-all hover:bg-[#37E078] hover:shadow-[0_8px_24px_rgba(37,211,102,0.38)] active:scale-[0.98]"
           >
             <WhatsAppIcon className="size-5" /> Quero um orçamento
           </button>
