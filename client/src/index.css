@@ -354,6 +354,16 @@
   color: #ffffff !important;
 }
 
+/* Give section headings strong contrast on the white page while preserving
+   the white hero headline over its dark photographic background. */
+#root.white-variant main section:not(#inicio) :is(h1, h2, h3, h4) {
+  color: #111416 !important;
+}
+
+#root.white-variant main section:not(#inicio) :is(h1, h2, h3, h4) .text-lime {
+  color: #526900 !important;
+}
+
 #root.white-variant header nav[aria-label="Menu mobile"] a {
   color: #ffffff !important;
 }
