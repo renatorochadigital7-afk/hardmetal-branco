@@ -192,7 +192,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-display text-[3.1rem] font-bold uppercase leading-[0.9] text-white sm:text-7xl lg:text-[6.5rem]"
+            className="font-display text-[3.1rem] font-bold uppercase leading-[0.9] text-lime-bright sm:text-7xl lg:text-[6.5rem]"
           >
             Portões, grades, escadas e{" "}
             <span className="text-lime">estruturas metálicas</span>
