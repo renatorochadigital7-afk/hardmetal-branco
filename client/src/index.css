@@ -216,17 +216,11 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[0.28em] text-lime;
+    @apply inline-flex items-center gap-2 font-display text-base font-semibold uppercase tracking-[0.2em] text-lime;
   }
 
   .section-title {
     @apply font-display text-4xl font-bold uppercase leading-[0.95] sm:text-5xl lg:text-6xl;
-  }
-}
-
-@media (max-width: 639px) and (min-height: 800px) {
-  .trust-marquee-mobile-fit {
-    margin-top: calc(42.25rem - 100svh);
   }
 }
 
@@ -352,4 +346,18 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Keep the mobile navigation readable in the white site variant. */
+#root.white-variant header nav[aria-label="Menu mobile"] {
+  background-color: rgba(10, 12, 13, 0.98) !important;
+  color: #ffffff !important;
+}
+
+#root.white-variant header nav[aria-label="Menu mobile"] a {
+  color: #ffffff !important;
+}
+
+#root.white-variant header nav[aria-label="Menu mobile"] a:hover {
+  color: #d4f03d !important;
 }

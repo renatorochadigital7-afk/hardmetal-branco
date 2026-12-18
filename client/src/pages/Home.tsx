@@ -8,7 +8,7 @@ import {
   Services,
   TrustBar,
 } from "@/components/site/Sections";
-import { FloatingActions, Footer, QuoteForm } from "@/components/site/Contact";
+import { FloatingActions, Footer } from "@/components/site/Contact";
 
 export default function Home() {
   return (
@@ -23,7 +23,6 @@ export default function Home() {
         <About />
         <Process />
         <Location />
-        <QuoteForm />
       </main>
       <Footer />
       <FloatingActions />

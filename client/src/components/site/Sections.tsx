@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Clock,
   Factory,
   Hammer,
   MapPin,
   MessageSquare,
+  Phone,
   Ruler,
   ShieldCheck,
   Truck,
@@ -75,7 +75,7 @@ const TRUST = [
 export function TrustBar() {
   const items = [...TRUST, ...TRUST];
   return (
-    <div className="trust-marquee-mobile-fit relative border-y border-white/10 bg-lime text-steel-950">
+    <div className="relative z-10 border-y border-white/10 bg-lime text-steel-950">
       <div className="flex overflow-hidden py-3.5">
         <div className="animate-marquee flex shrink-0 items-center gap-10 pr-10">
           {items.map((item, i) => (
@@ -147,14 +147,14 @@ export function Services() {
                 <h3 className="font-display text-3xl font-bold uppercase text-white">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-steel-400">
+                <p className="mt-2 text-base leading-relaxed text-steel-600">
                   {service.short}
                 </p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {service.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[13px] text-steel-200"
+                      className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-sm font-medium text-steel-200"
                     >
                       {item}
                     </li>
@@ -231,7 +231,7 @@ export function Process() {
               <h3 className="mt-5 font-display text-2xl font-bold uppercase text-white">
                 {step.title}
               </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-steel-400">{step.text}</p>
+              <p className="mt-2 text-base leading-relaxed text-steel-600">{step.text}</p>
             </motion.li>
           ))}
         </ol>
@@ -335,7 +335,7 @@ export function About() {
 
 export function CtaBand() {
   return (
-    <section className="relative overflow-hidden bg-lime py-12 text-steel-950 sm:py-20">
+    <section id="orcamento" className="relative overflow-hidden bg-lime py-12 text-steel-950 sm:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-display text-[16rem] font-bold uppercase leading-none text-steel-950/[0.06] sm:text-[22rem]"
@@ -361,10 +361,11 @@ export function CtaBand() {
             Chamar no WhatsApp
           </button>
           <a
-            href="#orcamento"
+            href={`tel:${COMPANY.phonePrimaryE164}`}
+            onClick={() => trackPhoneCall("faixa-cta")}
             className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-steel-950 px-7 py-4 font-display text-xl font-bold uppercase tracking-wide text-steel-950 transition-all hover:bg-steel-950 hover:text-lime"
           >
-            Formulário <ArrowUpRight className="size-5" />
+            <Phone className="size-5" /> Ligar agora
           </a>
         </div>
       </div>

@@ -53,7 +53,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 font-display text-[15px] font-medium uppercase tracking-wider text-steel-200 transition-colors hover:text-lime"
+              className="rounded-md px-3 py-2 font-display text-base font-medium uppercase tracking-wider text-steel-200 transition-colors hover:text-lime"
             >
               {link.label}
             </a>
@@ -236,7 +236,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
-            className="mt-2 text-sm text-steel-400 sm:mt-6"
+            className="mt-3 text-base font-medium text-steel-200 sm:mt-6"
           >
             Atendemos Porto Alegre e região · Orçamento rápido, sem compromisso
           </motion.p>
