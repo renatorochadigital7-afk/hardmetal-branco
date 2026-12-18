@@ -354,6 +354,22 @@
   color: #ffffff !important;
 }
 
+/* Keep the fixed header labels visible while the page scrolls over light sections. */
+#root.white-variant header[class*="bg-steel-950/85"] {
+  background-color: rgba(10, 12, 13, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+#root.white-variant header nav[aria-label="Navegação principal"] a,
+#root.white-variant header nav[aria-label="Menu mobile"] a {
+  color: #b7d32e !important;
+}
+
+#root.white-variant header nav[aria-label="Navegação principal"] a:hover,
+#root.white-variant header nav[aria-label="Menu mobile"] a:hover {
+  color: #d4f03d !important;
+}
+
 /* Give section headings strong contrast on the white page while preserving
    the white hero headline over its dark photographic background. */
 #root.white-variant main section:not(#inicio) :is(h1, h2, h3, h4) {
