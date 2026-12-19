@@ -62,7 +62,7 @@ export function Header() {
               alt="Hard Metal Serralheria"
               width={980}
               height={290}
-              className="h-8 w-auto sm:h-9"
+              className="h-9 w-auto sm:h-10"
             />
           </span>
         </a>

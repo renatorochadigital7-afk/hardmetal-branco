@@ -138,7 +138,6 @@ export const SERVICES: Service[] = [
       "Grade de fechamento",
       "Grade de área de serviço",
       "Grade artística",
-      "Janela basculante",
       "Janela de correr",
       "Janela maxi ar",
     ],

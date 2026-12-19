@@ -23,7 +23,7 @@ export function Footer() {
               width={980}
               height={290}
               loading="lazy"
-              className="h-10 w-auto"
+              className="h-11 w-auto"
             />
           </span>
           <p className="mt-5 max-w-md text-steel-400">
