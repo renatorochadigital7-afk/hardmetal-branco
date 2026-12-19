@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { GALLERY, GALLERY_CATEGORIES, openWhatsApp } from "@/lib/site";
+import { GALLERY, GALLERY_CATEGORIES, trackLead, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
 export function Gallery() {
@@ -122,13 +122,15 @@ export function Gallery() {
           <p className="text-lg text-steel-200">
             Gostou do que viu? Faça algo parecido na sua casa ou empresa.
           </p>
-          <button
-            type="button"
-            onClick={() => openWhatsApp(undefined, "galeria")}
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackLead("whatsapp", "galeria")}
             className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-6 py-3 font-display text-lg font-bold uppercase tracking-wide text-steel-950 shadow-[0_6px_20px_rgba(37,211,102,0.25)] transition-all hover:bg-[#37E078] hover:shadow-[0_8px_24px_rgba(37,211,102,0.38)] active:scale-[0.98]"
           >
             <WhatsAppIcon className="size-5" /> Quero um orçamento
-          </button>
+          </a>
         </div>
       </div>
 

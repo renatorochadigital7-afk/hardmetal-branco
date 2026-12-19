@@ -4,8 +4,9 @@ import { useEffect, useState, type MouseEvent } from "react";
 import {
   COMPANY,
   NAV_LINKS,
-  openWhatsApp,
+  trackLead,
   trackPhoneCall,
+  whatsappLink,
 } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
@@ -89,14 +90,16 @@ export function Header() {
             <Phone className="size-4 text-lime" />
             {COMPANY.phonePrimaryDisplay}
           </a>
-          <button
-            type="button"
-            onClick={() => openWhatsApp(undefined, "header")}
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackLead("whatsapp", "header")}
             className="inline-flex items-center gap-2 rounded-md bg-lime px-5 py-2.5 font-display text-base font-bold uppercase tracking-wide text-steel-950 transition-all hover:bg-lime-bright hover:shadow-[0_0_30px_rgba(183,211,46,0.35)]"
           >
             <WhatsAppIcon className="size-5" />
             Orçamento
-          </button>
+          </a>
         </div>
 
         <button
@@ -139,16 +142,18 @@ export function Header() {
                 >
                   <Phone className="size-4 text-lime" /> Ligar
                 </a>
-                <button
-                  type="button"
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => {
                     setOpen(false);
-                    openWhatsApp(undefined, "header-mobile");
+                    trackLead("whatsapp", "header-mobile");
                   }}
                   className="flex items-center justify-center gap-2 rounded-md bg-lime py-3 font-display font-bold uppercase text-steel-950"
                 >
                   <WhatsAppIcon className="size-5" /> WhatsApp
-                </button>
+                </a>
               </div>
             </div>
           </motion.nav>
@@ -234,14 +239,16 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="mt-3 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center"
           >
-            <button
-              type="button"
-              onClick={() => openWhatsApp(undefined, "hero")}
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackLead("whatsapp", "hero")}
               className="group inline-flex items-center justify-center gap-3 rounded-md bg-lime px-7 py-4 font-display text-xl font-bold uppercase tracking-wide text-steel-950 shadow-[0_10px_40px_-10px_rgba(183,211,46,0.6)] transition-all hover:bg-lime-bright hover:shadow-[0_10px_50px_-5px_rgba(183,211,46,0.7)] active:scale-[0.98]"
             >
               <WhatsAppIcon className="size-6 transition-transform group-hover:scale-110" />
               Pedir orçamento no WhatsApp
-            </button>
+            </a>
             <a
               href={`tel:${COMPANY.phonePrimaryE164}`}
               onClick={() => trackPhoneCall("hero")}

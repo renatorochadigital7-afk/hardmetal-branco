@@ -16,9 +16,10 @@ import {
 import {
   COMPANY,
   SERVICES,
-  openWhatsApp,
   serviceQuoteMessage,
+  trackLead,
   trackPhoneCall,
+  whatsappLink,
 } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
@@ -110,14 +111,16 @@ export function Services() {
             accent="obra ou casa"
             text="Do portão da frente à estrutura do mezanino: projetamos, fabricamos e instalamos com materiais de alta qualidade e acabamento impecável."
           />
-          <motion.button
+          <motion.a
             {...reveal}
-            type="button"
-            onClick={() => openWhatsApp(undefined, "servicos-topo")}
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackLead("whatsapp", "servicos-topo")}
             className="inline-flex shrink-0 items-center gap-3 self-start rounded-md bg-[#25D366] px-6 py-3.5 font-display text-lg font-bold uppercase tracking-wide text-steel-950 shadow-[0_6px_20px_rgba(37,211,102,0.28)] transition-all hover:bg-[#37E078] hover:shadow-[0_8px_26px_rgba(37,211,102,0.4)] active:scale-[0.98] lg:self-auto"
           >
             <WhatsAppIcon className="size-5" /> Falar com especialista
-          </motion.button>
+          </motion.a>
         </div>
 
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,14 +163,16 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => openWhatsApp(serviceQuoteMessage(service.title), service.id)}
+                <a
+                  href={whatsappLink(serviceQuoteMessage(service.title))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackLead("whatsapp", service.id)}
                   className="mt-auto inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 pt-3 font-display text-lg font-bold uppercase tracking-wide text-steel-950 shadow-[0_4px_14px_rgba(37,211,102,0.2)] transition-all hover:gap-3 hover:bg-[#37E078] hover:shadow-[0_6px_20px_rgba(37,211,102,0.35)] active:scale-[0.98]"
                 >
                   Orçar {service.title.split(" ")[0].toLowerCase()}
                   <ArrowRight className="size-5" />
-                </button>
+                </a>
               </div>
               <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-lime transition-transform duration-500 group-hover:scale-x-100" />
             </motion.article>
@@ -352,14 +357,16 @@ export function CtaBand() {
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={() => openWhatsApp(undefined, "faixa-cta")}
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackLead("whatsapp", "faixa-cta")}
             className="inline-flex items-center justify-center gap-3 rounded-md bg-[#25D366] px-7 py-4 font-display text-xl font-bold uppercase tracking-wide text-steel-950 shadow-[0_6px_20px_rgba(10,12,13,0.18)] transition-all hover:bg-[#37E078] active:scale-[0.98]"
           >
             <WhatsAppIcon className="size-6" />
             Chamar no WhatsApp
-          </button>
+          </a>
           <a
             href={`tel:${COMPANY.phonePrimaryE164}`}
             onClick={() => trackPhoneCall("faixa-cta")}
@@ -419,7 +426,12 @@ export function Location() {
               icon={WhatsAppIcon}
               title="WhatsApp"
               lines={[COMPANY.phonePrimaryDisplay]}
-              action={{ label: "Chamar agora", onClick: () => openWhatsApp(undefined, "localizacao") }}
+              action={{
+                label: "Chamar agora",
+                href: whatsappLink(),
+                onClick: () => trackLead("whatsapp", "localizacao"),
+              }}
+              external
             />
             <InfoCard
               icon={ShieldCheck}

@@ -3,10 +3,9 @@ import {
   COMPANY,
   MAPS_DIRECTIONS_URL,
   NAV_LINKS,
-  openWhatsApp,
   trackPhoneCall,
-  whatsappLink,
   trackLead,
+  whatsappLink,
 } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
@@ -61,8 +60,10 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-steel-400">
             <li>
               <a
-                href={`tel:${COMPANY.phonePrimaryE164}`}
-                onClick={() => trackPhoneCall("footer")}
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackLead("whatsapp", "footer")}
                 className="font-semibold text-[#37E078] transition-colors hover:text-[#7DF5A3]"
               >
                 WhatsApp: {COMPANY.phonePrimaryDisplay}
@@ -131,14 +132,16 @@ export function FloatingActions() {
           <Phone className="size-5 text-lime" />
           Ligar
         </a>
-        <button
-          type="button"
-          onClick={() => openWhatsApp(undefined, "barra-mobile")}
+        <a
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackLead("whatsapp", "barra-mobile")}
           className="flex flex-col items-center gap-1 bg-[#25D366] py-2.5 font-display text-xs font-bold uppercase tracking-wider text-steel-950 transition-colors hover:bg-[#37E078] active:bg-[#1FB85A]"
         >
           <WhatsAppIcon className="size-5" />
           WhatsApp
-        </button>
+        </a>
         <a
           href={MAPS_DIRECTIONS_URL}
           target="_blank"
